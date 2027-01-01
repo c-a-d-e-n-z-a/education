@@ -49,7 +49,29 @@ td.yg a:hover { opacity:.85; }
 footer { text-align:center; color:var(--muted); font-size:12px; margin-top:40px; }
 tr.hidden { display:none; }
 #status { font-size:12.5px; color:var(--muted); text-align:center; margin-top:6px; }
-@media (max-width:900px) { table { table-layout:auto; } td.origin,th.c-origin { display:none; } }
+
+/* ===== mobile: collapse controls, reclaim screen space ===== */
+.cat-toggle { display:none; }
+@media (max-width:900px) {
+  table { table-layout:auto; }
+  td.origin, th.c-origin { display:none; }
+  .controls { position:static; padding:8px 0 10px; }
+  .controls input { max-width:100%; padding:8px 12px; font-size:14px; }
+  .controls .hint { display:none; }
+  .cat-toggle {
+    display:inline-block; margin-top:8px; padding:5px 14px;
+    border:1px solid var(--line); border-radius:999px; background:#fff;
+    font-size:13px; color:var(--accent);
+  }
+  #tabs {
+    display:none; margin-top:6px; max-height:34vh; overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  #tabs.open { display:flex; }
+  #status { font-size:12px; margin-top:4px; }
+  td.yg a { padding:3px 6px; font-size:11px; }
+}
+
 </style>
 </head>
 <body>
@@ -58,7 +80,7 @@ tr.hidden { display:none; }
 <h1>1000 Business English Idioms &amp; Phrases</h1>
 <p>商務英文慣用語學習表|中文翻譯|例句|典故來源|TTS 語音播放|YouGlish 真人發音|產出:2027-01-01</p>
 </header>
-<div class="controls">
+<div class="controls"><button id="catToggle" class="cat-toggle" type="button">分類 ▾</button>
 <input type="text" id="search" placeholder="搜尋:英文片語、中文關鍵字、例句內容…(即時過濾)">
 <div class="cat-tabs" id="tabs"><span class="cat-tab active" data-cat="">全部 (1000)</span><span class="cat-tab" data-cat="決策與風險">決策與風險 (88)</span><span class="cat-tab" data-cat="溝通與開會">溝通與開會 (103)</span><span class="cat-tab" data-cat="時程與效率">時程與效率 (92)</span><span class="cat-tab" data-cat="談判與合作">談判與合作 (76)</span><span class="cat-tab" data-cat="競爭與市場">競爭與市場 (72)</span><span class="cat-tab" data-cat="工作執行與問題">工作執行與問題 (86)</span><span class="cat-tab" data-cat="團隊與組織">團隊與組織 (81)</span><span class="cat-tab" data-cat="金錢與數量">金錢與數量 (93)</span><span class="cat-tab" data-cat="訊號與判讀">訊號與判讀 (71)</span><span class="cat-tab" data-cat="情緒與態度">情緒與態度 (72)</span><span class="cat-tab" data-cat="說話與論述">說話與論述 (82)</span><span class="cat-tab" data-cat="狀態與成敗">狀態與成敗 (84)</span></div>
 <div id="status"></div>
@@ -7107,6 +7129,10 @@ document.getElementById('tabs').addEventListener('click', e => {
   applyFilters();
 });
 document.getElementById('search').addEventListener('input', applyFilters);
+const catToggle = document.getElementById('catToggle');
+const tabsEl2 = document.getElementById('tabs');
+catToggle.addEventListener('click', () => tabsEl2.classList.toggle('open'));
+tabsEl2.addEventListener('click', e => { if(e.target.classList.contains('cat-tab')) tabsEl2.classList.remove('open'); });
 
 const statusEl = document.getElementById('status');
 function applyFilters(){
